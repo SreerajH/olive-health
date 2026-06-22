@@ -8,13 +8,17 @@ import { clinic, telLink, waDefault } from "@/lib/clinic";
 export default function Hero() {
   const reduce = useReducedMotion();
   const fadeUp = (delay: number) =>
-    reduce
-      ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: "easeOut" },
-        };
+        delay === 0
+            ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
+            : {
+                initial: { opacity: 0, y: 20 },
+                animate: { opacity: 1, y: 0 },
+                transition: {
+                    duration: 0.6,
+                    delay,
+                    ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
+                },
+            };
 
   return (
     <section className="relative overflow-hidden bg-leaf-wash pt-28 sm:pt-32">
